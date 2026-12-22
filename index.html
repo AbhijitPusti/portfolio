@@ -3,18 +3,236 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Abhijit Pusti, Application Software Engineer at Tata Consultancy Services.">
-  <title>Abhijit Pusti | Application Software Engineer</title>
+  <title>Abhijit Pusti</title>
+  <meta name="description" content="Abhijit Pusti is an Application Software Engineer who builds backend services and generative AI projects, including RAG assistants and AI agents.">
+  <meta property="og:title" content="Abhijit Pusti">
+  <meta property="og:description" content="Backend services and generative AI projects, including RAG assistants and AI agents.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abhijitpusti.github.io/portfolio/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff7043'/%3E%3Cpath d='M8 6h12l5 5v15H8z' fill='%23fff'/%3E%3Cpath d='M11 15h11v4H11z' fill='%23ffd83d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Applied before the page draws, so a saved theme doesn't flash.
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Abhijit Pusti</h1>
-    <p class="role">Application Software Engineer at <span>Tata Consultancy Services</span></p>
-    <p class="intro">
-      <span>I build and maintain software applications.</span>
-      <span>I care about clear code and reliable results.</span>
-    </p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <nav class="wrap" aria-label="Main">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme" type="button" hidden>Dark</button>
+    </nav>
+
+    <div class="wrap hero-body">
+      <div>
+        <h1>Abhijit Pusti</h1>
+        <p class="line">
+          <span class="visually-hidden">I build RAG assistants that cite sources, chatbots that hand off to people, and REST APIs and microservices.</span>
+          <span aria-hidden="true">I build <span id="typed">RAG assistants that cite sources.</span></span>
+        </p>
+        <p class="role">Application Software Engineer at Tata Consultancy Services, with a focus on backend systems and generative AI.</p>
+        <p class="actions">
+          <a class="button" href="#projects">See my projects</a>
+          <a href="https://github.com/AbhijitPusti">GitHub</a>
+          <a href="https://www.linkedin.com/in/abhijitpusti">LinkedIn</a>
+        </p>
+      </div>
+
+      <svg class="picture" viewBox="0 0 560 500" role="img" aria-label="A passage highlighted in one document is carried into an answer that cites it as its source.">
+        <!-- Documents at the back -->
+        <g transform="rotate(-9 170 230)">
+          <path class="shade" d="M62 84h200v270H62z"/>
+          <path class="paper-far" d="M50 72h200v270H50z"/>
+        </g>
+        <g transform="rotate(-3 190 220)">
+          <path class="shade" d="M92 66h212v286H92z"/>
+          <path class="paper-mid" d="M80 54h212v286H80z"/>
+        </g>
+        <!-- The document that matched -->
+        <g transform="rotate(4 230 210)">
+          <path class="shade" d="M134 46h178l44 44v260H134z"/>
+          <path class="paper" d="M120 32h178l44 44v260H120z"/>
+          <path class="fold" d="M298 32v44h44z"/>
+          <path class="text-line" d="M146 80h120M146 108h166M146 134h150M146 252h166M146 278h132M146 304h158"/>
+          <path class="mark" d="M138 158h184v66H138z"/>
+          <path class="text-line strong" d="M146 178h166M146 204h128"/>
+        </g>
+        <!-- From passage to answer -->
+        <path class="thread" d="M322 208c96 6 128 40 112 104"/>
+        <!-- The answer -->
+        <path class="shade" d="M226 336h300v128H270l-30 28v-28h-14z"/>
+        <path class="answer" d="M212 322h300v128H256l-30 28v-28h-14z"/>
+        <path class="answer-line" d="M238 354h246M238 382h206"/>
+        <path class="mark" d="M238 404h112v28H238z"/>
+        <text x="250" y="425">Source 1</text>
+      </svg>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p class="lead">Open a project to see how it works, or pick a skill to see where I've used it.</p>
+
+      <div id="filters" role="group" aria-label="Filter projects by skill" hidden>
+        <button type="button" data-skill="all" aria-pressed="true">All</button>
+        <button type="button" data-skill="RAG" aria-pressed="false">RAG</button>
+        <button type="button" data-skill="LangGraph" aria-pressed="false">LangGraph</button>
+        <button type="button" data-skill="LangChain" aria-pressed="false">LangChain</button>
+        <button type="button" data-skill="function calling" aria-pressed="false">Function calling</button>
+        <button type="button" data-skill="Python" aria-pressed="false">Python</button>
+        <button type="button" data-skill="FastAPI" aria-pressed="false">FastAPI</button>
+        <button type="button" data-skill="Node.js" aria-pressed="false">Node.js</button>
+        <button type="button" data-skill="Redis" aria-pressed="false">Redis</button>
+      </div>
+      <p id="filter-status" class="visually-hidden" role="status"></p>
+
+      <div class="projects">
+        <details class="project" data-skills="RAG,LangChain,Python,FastAPI,Redis" data-reveal open>
+          <summary>
+            <h3>Enterprise AI Knowledge Base Assistant</h3>
+            <p>Answers questions from your documents and shows where each answer came from.</p>
+          </summary>
+          <div class="detail">
+            <ol class="flow">
+              <li>Read PDF, DOCX and TXT files</li>
+              <li>Split them up and create embeddings</li>
+              <li>Search and rerank passages</li>
+              <li>Answer with source citations</li>
+            </ol>
+            <ul>
+              <li>Hybrid retrieval, metadata filters and query rewriting help it find relevant passages and handle follow-up questions.</li>
+              <li>Users only see documents they have access to. Guardrails cover prompt injection, personal data and hallucinations.</li>
+              <li>A person can step in when the assistant needs a fallback.</li>
+              <li>RAGAS evaluates faithfulness and retrieval quality. LangSmith and OpenTelemetry trace requests.</li>
+            </ul>
+            <p class="tools">Python, FastAPI, LangChain, PostgreSQL, pgvector, Redis, Celery, Docker</p>
+          </div>
+        </details>
+
+        <details class="project" data-skills="LangChain,LangGraph,Python,FastAPI,Node.js,Redis" data-reveal>
+          <summary>
+            <h3>WorkPilot AI</h3>
+            <p>Project management software with AI that sorts tasks and turns meetings into action items.</p>
+          </summary>
+          <div class="detail">
+            <ul>
+              <li>LangChain and LangGraph workflows prioritize tasks, summarize meetings and extract action items.</li>
+              <li>Each organization's data is kept separate, and access depends on a person's role.</li>
+              <li>It includes subscription management, AI usage tracking and project analytics in plain language.</li>
+            </ul>
+            <p class="tools">React, TypeScript, Node.js, Express.js, MongoDB, Redis, Python, FastAPI, LangChain, LangGraph, Claude Code</p>
+          </div>
+        </details>
+
+        <details class="project" data-skills="RAG,LangChain,LangGraph,Python" data-reveal>
+          <summary>
+            <h3>Insurance Policy Explanation Chatbot</h3>
+            <p>Explains insurance policy PDFs in a conversation. Built in a 12-hour TCS hackathon.</p>
+          </summary>
+          <div class="detail">
+            <ul>
+              <li>It finds the relevant part of a policy, explains it and supports follow-up questions.</li>
+              <li>Guardrails check for prompt injection, personal data and unsafe input, then validate the response.</li>
+              <li>When confidence is low, the question goes to a person.</li>
+            </ul>
+            <p class="tools">Python, LangChain, LangGraph, Streamlit</p>
+          </div>
+        </details>
+
+        <details class="project" data-skills="function calling,Python,Node.js" data-reveal>
+          <summary>
+            <h3>Airline Booking System</h3>
+            <p>Flight search and booking APIs, with an AI customer support agent.</p>
+          </summary>
+          <div class="detail">
+            <ul>
+              <li>The REST APIs validate requests, handle errors and use a normalized MySQL schema.</li>
+              <li>The support agent uses function calling and multimodal interactions.</li>
+            </ul>
+            <p class="tools">Node.js, Express.js, MySQL, JavaScript, Python</p>
+            <p><a href="https://github.com/AbhijitPusti/Airline-Booking-Service">View the flight service code on GitHub</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 id="skills-title">Skills</h2>
+        <dl>
+          <div data-reveal><dt>Generative AI</dt><dd>LLM integration, RAG, AI agents, prompt engineering, function calling, LangChain, LangGraph</dd></div>
+          <div data-reveal><dt>Backend</dt><dd>Node.js, Express.js, NestJS, FastAPI, REST APIs, microservices</dd></div>
+          <div data-reveal><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, SQL</dd></div>
+          <div data-reveal><dt>Databases</dt><dd>MongoDB, PostgreSQL, MySQL, Redis</dd></div>
+          <div data-reveal><dt>Cloud and DevOps</dt><dd>Microsoft Azure, AWS EC2, Docker, Kubernetes, Helm, CI/CD</dd></div>
+          <div data-reveal><dt>Tools</dt><dd>Git, GitHub, Postman, Swagger, Grafana, Claude Code, Amazon Q</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+      <p class="lead">I've worked at Tata Consultancy Services since May 2024.</p>
+      <div class="jobs">
+        <article data-reveal>
+          <h3>Application Software Engineer</h3>
+          <p class="dates">May 2025 to now</p>
+          <ul>
+            <li>Reduced API response times from 39 seconds to under 3 seconds by improving MongoDB indexes and queries and removing expensive regex operations.</li>
+            <li>Worked on Kubernetes autoscaling and high CPU issues.</li>
+            <li>Contributed to CI/CD automation and deployments using Azure and Kubernetes.</li>
+          </ul>
+        </article>
+        <article data-reveal>
+          <h3>Assistant System Engineer</h3>
+          <p class="dates">May 2024 to May 2025</p>
+          <ul>
+            <li>Designed and developed REST APIs with Node.js, TypeScript, Express.js and MongoDB in a microservices architecture.</li>
+            <li>Built Redis queue-based services so slower work could run in the background.</li>
+            <li>Developed new features, fixed bugs and provided on-call production support.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div data-reveal>
+        <p>I'm a backend engineer who also works with generative AI. I develop APIs and microservices, optimize databases and troubleshoot production issues. In my projects, I use that experience to build AI applications with guardrails, evaluation and a person to fall back on.</p>
+        <p>I have a B.Tech in Computer Science from GIET University, Odisha, completed in May 2023.</p>
+      </div>
+    </section>
   </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="invite">Let's talk about AI engineering.</p>
+      <address>
+        <p>Email <a href="mailto:abhijitpusti22@gmail.com">abhijitpusti22@gmail.com</a></p>
+        <p>Phone <a href="tel:+916371887021">+91 63718 87021</a></p>
+      </address>
+      <p class="actions">
+        <a href="https://www.linkedin.com/in/abhijitpusti">LinkedIn</a>
+        <a href="https://github.com/AbhijitPusti">GitHub</a>
+        <a href="#top">Back to top</a>
+      </p>
+    </div>
+  </footer>
 </body>
 </html>
