@@ -215,37 +215,143 @@ h1 {
   text-decoration: underline;
 }
 
+/* Papers: each one previews a project. Slot 0 is the front of the pile. */
 .picture {
-  display: block;
+  position: relative;
   width: 100%;
-  height: auto;
+  container-type: inline-size;
 }
 
-.shade { fill: #1d1412; opacity: 0.2; }
-.paper { fill: #ffffff; }
-.paper-mid { fill: #ffe6dc; }
-.paper-far { fill: #ffcdb9; }
-.fold { fill: #e9d3ca; }
+.paper {
+  position: absolute;
+  top: 3cqw;
+  left: 33%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 41%;
+  height: 60cqw;
+  padding: 3.5cqw;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+  color: #1d1412;
+  text-align: left;
+  box-shadow: 1.8cqw 1.8cqw 0 rgb(29 20 18 / 0.2);
+  transition: transform 0.4s ease-out, background-color 0.4s;
+}
+
+.paper[data-slot="0"] {
+  z-index: 3;
+  transform: rotate(4deg);
+}
+
+.paper[data-slot="1"] {
+  z-index: 2;
+  background: #ffe6dc;
+  transform: translate(-38%, 2%) rotate(-4deg);
+}
+
+.paper[data-slot="2"] {
+  z-index: 1;
+  background: #ffcdb9;
+  transform: translate(-73%, 7%) rotate(-11deg);
+}
+
+.paper[data-slot="0"]:hover { transform: translateY(-2%) rotate(3deg); }
+.paper[data-slot="1"]:hover { transform: translate(-41%, -2%) rotate(-5deg); }
+.paper[data-slot="2"]:hover { transform: translate(-75%, 3%) rotate(-12deg); }
+
+.paper:focus-visible {
+  outline-color: #1d1412;
+}
+
+.paper-title {
+  display: block;
+  margin-bottom: 2cqw;
+  font-size: clamp(0.8125rem, 3.6cqw, 1.125rem);
+  font-weight: 800;
+}
+
+.paper svg {
+  display: block;
+  width: 100%;
+}
+
 .mark { fill: var(--mark); }
-.answer { fill: #0f3f40; }
 
 .text-line,
-.answer-line,
-.thread {
+.thread path {
   fill: none;
   stroke: #cdbdb7;
-  stroke-width: 9;
+  stroke-width: 8;
   stroke-linecap: round;
 }
 
 .text-line.strong { stroke: #1d1412; }
-.answer-line { stroke: #effaf8; }
-.thread { stroke: var(--mark); stroke-width: 7; }
 
-.picture text {
-  fill: #1d1412;
-  font-size: 21px;
+.thread {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  width: 100%;
+  pointer-events: none;
+}
+
+.thread path {
+  stroke: var(--mark);
+  stroke-width: 7;
+  stroke-dasharray: 1;
+}
+
+.answer {
+  position: relative;
+  z-index: 5;
+  width: 68%;
+  margin: 59cqw 0 0 auto;
+  padding: 3.5cqw 4cqw 2cqw;
+  background: #0f3f40;
+  color: #effaf8;
+  box-shadow: 1.8cqw 1.8cqw 0 rgb(29 20 18 / 0.2);
+}
+
+.answer p {
+  min-height: 2.7em;
+  font-size: clamp(1rem, 4cqw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.answer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--mark);
   font-weight: 700;
+}
+
+.hint {
+  width: 68%;
+  margin: calc(1.8cqw + 0.75rem) 0 0 auto;
+  font-size: 0.9375rem;
+}
+
+/* Restarted by script.js each time a paper is picked. */
+.changed .thread path {
+  animation: draw 0.6s ease-out;
+}
+
+.changed .answer p {
+  animation: appear 0.5s ease-out;
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
 }
 
 /* Sections */
@@ -398,6 +504,79 @@ nav li + li,
   color: #1d1412;
 }
 
+/* Ask about me */
+main > #ask {
+  padding-top: 0;
+}
+
+#ask-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+#ask-presets button {
+  border-color: var(--line);
+  text-align: left;
+}
+
+#ask-presets button:hover {
+  border-color: currentColor;
+}
+
+#ask-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 46rem;
+  max-height: 26rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  overflow-y: auto;
+}
+
+#ask-log p {
+  max-width: 36rem;
+  overflow-wrap: anywhere;
+}
+
+#ask-log .question {
+  align-self: flex-end;
+  padding: 0.5rem 0.875rem;
+  background: var(--mark);
+  color: #1d1412;
+  font-weight: 600;
+}
+
+#ask-form {
+  max-width: 46rem;
+  margin-top: 1.5rem;
+}
+
+#ask-form label {
+  display: block;
+  font-weight: 600;
+}
+
+#ask-form div {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+#ask-input {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--muted);
+  border-radius: 0.5rem;
+  background: var(--page);
+  color: inherit;
+  font: inherit;
+}
+
 /* Skills */
 .band {
   background: var(--band);
@@ -547,12 +726,19 @@ address a {
   }
 }
 
+@media (max-width: 34rem) {
+  .answer p {
+    min-height: 4.05em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   * {
+    animation: none !important;
     transition: none !important;
   }
 }

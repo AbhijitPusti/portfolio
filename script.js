@@ -59,6 +59,51 @@ async function typePhrases() {
 
 if (!reduceMotion) typePhrases();
 
+// Papers in the hero: picking one brings it to the front and shows its project.
+const picture = document.querySelector(".picture");
+const papers = [...picture.querySelectorAll(".paper")];
+const answerText = document.querySelector("#answer-text");
+const answerLink = document.querySelector("#answer-link");
+const answers = {
+  "knowledge-base": "Answers document questions and cites its sources.",
+  workpilot: "Turns meetings into action items and sorts tasks.",
+  insurance: "Explains insurance policy PDFs in a conversation.",
+};
+
+function showPaper(picked) {
+  // Papers in front of the picked one each move back a place.
+  const from = Number(picked.dataset.slot);
+  for (const paper of papers) {
+    const slot = Number(paper.dataset.slot);
+    if (paper === picked) paper.dataset.slot = 0;
+    else if (slot < from) paper.dataset.slot = slot + 1;
+    paper.setAttribute("aria-pressed", String(paper === picked));
+  }
+
+  const project = picked.dataset.project;
+  answerText.textContent = answers[project];
+  answerLink.href = `#${project}`;
+
+  picture.classList.remove("changed");
+  void picture.offsetWidth; // Lets the same animation play again.
+  picture.classList.add("changed");
+}
+
+for (const paper of papers) {
+  paper.addEventListener("click", () => {
+    // Picking the front paper again brings up the one at the back.
+    const isFront = paper.dataset.slot === "0";
+    showPaper(isFront ? papers.find((other) => other.dataset.slot === "2") : paper);
+  });
+}
+picture.querySelector(".hint").hidden = false;
+
+answerLink.addEventListener("click", () => {
+  const project = document.querySelector(answerLink.hash);
+  if (project.hidden) document.querySelector('[data-skill="all"]').click();
+  project.open = true;
+});
+
 // Project filter.
 const filters = document.querySelector("#filters");
 const projects = [...document.querySelectorAll(".project")];

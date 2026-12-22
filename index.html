@@ -22,6 +22,7 @@
     } catch {}
   </script>
   <script src="script.js" defer></script>
+  <script src="ask.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -52,34 +53,40 @@
         </p>
       </div>
 
-      <svg class="picture" viewBox="0 0 560 500" role="img" aria-label="A passage highlighted in one document is carried into an answer that cites it as its source.">
-        <!-- Documents at the back -->
-        <g transform="rotate(-9 170 230)">
-          <path class="shade" d="M62 84h200v270H62z"/>
-          <path class="paper-far" d="M50 72h200v270H50z"/>
-        </g>
-        <g transform="rotate(-3 190 220)">
-          <path class="shade" d="M92 66h212v286H92z"/>
-          <path class="paper-mid" d="M80 54h212v286H80z"/>
-        </g>
-        <!-- The document that matched -->
-        <g transform="rotate(4 230 210)">
-          <path class="shade" d="M134 46h178l44 44v260H134z"/>
-          <path class="paper" d="M120 32h178l44 44v260H120z"/>
-          <path class="fold" d="M298 32v44h44z"/>
-          <path class="text-line" d="M146 80h120M146 108h166M146 134h150M146 252h166M146 278h132M146 304h158"/>
-          <path class="mark" d="M138 158h184v66H138z"/>
-          <path class="text-line strong" d="M146 178h166M146 204h128"/>
-        </g>
-        <!-- From passage to answer -->
-        <path class="thread" d="M322 208c96 6 128 40 112 104"/>
-        <!-- The answer -->
-        <path class="shade" d="M226 336h300v128H270l-30 28v-28h-14z"/>
-        <path class="answer" d="M212 322h300v128H256l-30 28v-28h-14z"/>
-        <path class="answer-line" d="M238 354h246M238 382h206"/>
-        <path class="mark" d="M238 404h112v28H238z"/>
-        <text x="250" y="425">Source 1</text>
-      </svg>
+      <div class="picture" role="group" aria-label="Project previews">
+        <button class="paper" type="button" data-slot="2" data-project="insurance" aria-label="Insurance Policy Explanation Chatbot" aria-pressed="false">
+          <span class="paper-title">Insurance Chatbot</span>
+          <svg viewBox="0 0 180 190" aria-hidden="true">
+            <path class="text-line" d="M6 10h150M6 34h166M6 144h160M6 168h118"/>
+            <path class="mark" d="M0 56h180v64H0z"/>
+            <path class="text-line strong" d="M10 76h154M10 100h112"/>
+          </svg>
+        </button>
+        <button class="paper" type="button" data-slot="1" data-project="workpilot" aria-label="WorkPilot AI" aria-pressed="false">
+          <span class="paper-title">WorkPilot AI</span>
+          <svg viewBox="0 0 180 190" aria-hidden="true">
+            <path class="text-line" d="M6 10h150M6 34h166M6 144h160M6 168h118"/>
+            <path class="mark" d="M0 56h180v64H0z"/>
+            <path class="text-line strong" d="M10 76h154M10 100h112"/>
+          </svg>
+        </button>
+        <button class="paper" type="button" data-slot="0" data-project="knowledge-base" aria-label="Enterprise AI Knowledge Base Assistant" aria-pressed="true">
+          <span class="paper-title">Knowledge Base</span>
+          <svg viewBox="0 0 180 190" aria-hidden="true">
+            <path class="text-line" d="M6 10h150M6 34h166M6 144h160M6 168h118"/>
+            <path class="mark" d="M0 56h180v64H0z"/>
+            <path class="text-line strong" d="M10 76h154M10 100h112"/>
+          </svg>
+        </button>
+        <svg class="thread" viewBox="0 0 560 500" aria-hidden="true">
+          <path pathLength="1" d="M404 206c84 4 112 46 100 124"/>
+        </svg>
+        <div class="answer" aria-live="polite">
+          <p id="answer-text">Answers document questions and cites its sources.</p>
+          <a id="answer-link" href="#knowledge-base">See the project</a>
+        </div>
+        <p class="hint" hidden>Pick a paper to preview a project.</p>
+      </div>
     </div>
   </header>
 
@@ -102,7 +109,7 @@
       <p id="filter-status" class="visually-hidden" role="status"></p>
 
       <div class="projects">
-        <details class="project" data-skills="RAG,LangChain,Python,FastAPI,Redis" data-reveal open>
+        <details id="knowledge-base" class="project" data-skills="RAG,LangChain,Python,FastAPI,Redis" data-reveal open>
           <summary>
             <h3>Enterprise AI Knowledge Base Assistant</h3>
             <p>Answers questions from your documents and shows where each answer came from.</p>
@@ -124,7 +131,7 @@
           </div>
         </details>
 
-        <details class="project" data-skills="LangChain,LangGraph,Python,FastAPI,Node.js,Redis" data-reveal>
+        <details id="workpilot" class="project" data-skills="LangChain,LangGraph,Python,FastAPI,Node.js,Redis" data-reveal>
           <summary>
             <h3>WorkPilot AI</h3>
             <p>Project management software with AI that sorts tasks and turns meetings into action items.</p>
@@ -139,7 +146,7 @@
           </div>
         </details>
 
-        <details class="project" data-skills="RAG,LangChain,LangGraph,Python" data-reveal>
+        <details id="insurance" class="project" data-skills="RAG,LangChain,LangGraph,Python" data-reveal>
           <summary>
             <h3>Insurance Policy Explanation Chatbot</h3>
             <p>Explains insurance policy PDFs in a conversation. Built in a 12-hour TCS hackathon.</p>
@@ -169,6 +176,20 @@
           </div>
         </details>
       </div>
+    </section>
+
+    <section class="wrap" id="ask" aria-labelledby="ask-title" hidden>
+      <h2 id="ask-title">Ask about me</h2>
+      <p class="lead">Pick a question or type your own. The answers are facts I wrote myself.</p>
+      <div id="ask-presets" role="group" aria-label="Questions to pick from"></div>
+      <form id="ask-form">
+        <label for="ask-input">Your question</label>
+        <div>
+          <input id="ask-input" type="text" maxlength="200" autocomplete="off" required>
+          <button type="submit">Ask</button>
+        </div>
+      </form>
+      <div id="ask-log" role="log" aria-label="Answers" tabindex="0" hidden></div>
     </section>
 
     <section class="band" id="skills" aria-labelledby="skills-title">
