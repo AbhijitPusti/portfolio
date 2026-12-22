@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light dark;
+  --background: #f3f6f4;
+  --text: #17231e;
+  --muted: #52625a;
+  --accent: #11694a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121a16;
+    --text: #e9f0ec;
+    --muted: #a3b3aa;
+    --accent: #6fcfa5;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  padding: 3rem clamp(1.5rem, 9vw, 9rem);
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  font-family: Charter, "Iowan Old Style", Georgia, serif;
+  font-size: clamp(3rem, 11vw, 8rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.role {
+  margin-top: 1.75rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.role span {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.intro {
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: clamp(0.875rem, 4.2vw, 1.0625rem);
+}
+
+/* Each sentence sits on its own line. */
+.intro span {
+  display: block;
+}
